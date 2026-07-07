@@ -5,10 +5,10 @@ include_directories(${CHOLMOD_INCLUDE_DIR})
 include_directories(${CSPARSE_INCLUDE_DIR})
 
 
-# pybind11 (version 2.2.1)
-LIST(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/EXTERNAL/pybind11/tools)
-include_directories(${PROJECT_SOURCE_DIR}/EXTERNAL/pybind11/include)
-include(pybind11Tools)
+# pybind11 (vendored, 2.13.6): modern pybind11 must be added as a
+# subdirectory — its cmake targets (pybind11::module) don't exist when
+# pybind11Tools is include()d standalone.
+add_subdirectory(${PROJECT_SOURCE_DIR}/EXTERNAL/pybind11 ${CMAKE_CURRENT_BINARY_DIR}/pybind11)
 
 
 pybind11_add_module(g2o g2o.cpp)

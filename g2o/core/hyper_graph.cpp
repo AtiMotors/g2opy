@@ -33,6 +33,14 @@
 
 namespace g2o {
 
+  // Out-of-line definitions: the header uses the pre-C++17 in-class
+  // initializer idiom; the python bindings odr-use both constants as
+  // pybind11 argument defaults, which requires a definition at link time
+  // (surfaced by gcc-11/pybind11 2.13 on Ubuntu 22.04).
+  const int HyperGraph::UnassignedId;
+  const int HyperGraph::InvalidId;
+
+
   HyperGraph::Data::Data() {
     _next = 0;
     _dataContainer = 0;
